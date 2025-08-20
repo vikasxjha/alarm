@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Alarm Clock</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <span class="sun-icon">☀️</span>
+            <span class="moon-icon">🌙</span>
+        </button>
+
+        <!-- Current Time Display -->
+        <div class="time-display">
+            <div class="current-time" id="currentTime">00:00:00</div>
+            <div class="current-date" id="currentDate">Monday, January 1, 2024</div>
+        </div>
+
+        <!-- Alarm Icon with Animation -->
+        <div class="alarm-icon-container">
+            <svg class="alarm-icon" id="alarmIcon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 4V2M12 22V20M4 12H2M22 12H20M6.34 6.34L4.93 4.93M19.07 4.93L17.66 6.34M6.34 17.66L4.93 19.07M19.07 19.07L17.66 17.66" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 8V12L14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <!-- Add Alarm Section -->
+        <div class="add-alarm-section">
+            <h2>Set New Alarm</h2>
+            <div class="alarm-input-group">
+                <input type="time" id="alarmTime" class="time-input">
+                <input type="text" id="alarmLabel" class="label-input" placeholder="Label (e.g., Morning Workout)">
+                <button class="btn btn-primary" id="addAlarmBtn">
+                    <span>➕</span> Add Alarm
+                </button>
+            </div>
+        </div>
+
+        <!-- Alarms List -->
+        <div class="alarms-container">
+            <h2>Your Alarms</h2>
+            <div id="alarmsList" class="alarms-list">
+                <!-- Alarms will be added here dynamically -->
+            </div>
+        </div>
+
+        <!-- Alarm Notification Modal -->
+        <div class="alarm-modal" id="alarmModal">
+            <div class="modal-content">
+                <div class="modal-icon ringing">⏰</div>
+                <h2>Wake Up!</h2>
+                <p id="alarmMessage">Alarm Ringing!</p>
+                <div class="modal-buttons">
+                    <button class="btn btn-stop" id="stopAlarmBtn">Stop</button>
+                    <button class="btn btn-snooze" id="snoozeAlarmBtn">Snooze 5 min</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Next Alarm Countdown -->
+        <div class="next-alarm" id="nextAlarm">
+            <span class="next-alarm-label">Next alarm in:</span>
+            <span class="next-alarm-time" id="nextAlarmTime">--:--:--</span>
+        </div>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="alarmSound" loop>
+        <source src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAAAAAABo" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
